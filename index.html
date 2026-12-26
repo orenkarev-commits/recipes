@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bookmarked Recipes</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Recipes">
+<meta name="theme-color" content="#E8E4DE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="page">
+
+<header class="hdr">
+  <h1>Bookmarked<br>Recipes</h1>
+  <p class="sub"><strong>32 recipes</strong> from your bookmarks and family. Plan a week, cook from what you have, shop for the rest.</p>
+  <div class="stats">
+    <div class="stat"><span class="stat-val">19</span><span class="stat-label">Midweek</span></div>
+    <div class="stat"><span class="stat-val">8</span><span class="stat-label">Saturday</span></div>
+    <div class="stat"><span class="stat-val">5</span><span class="stat-label">Pork</span></div>
+  </div>
+</header>
+
+<div class="dot-rule"></div>
+
+<section class="filter-sec">
+  <span class="filter-label">Cook with</span>
+  <div class="chips" id="chips"></div>
+  <span class="match-ct" id="match-ct"></span>
+</section>
+
+<div class="dot-rule"></div>
+
+<nav class="tabs-sec" id="tabs">
+  <button class="on" data-tab="plan">Meal plan</button>
+  <button data-tab="cook">What can I cook</button>
+  <button data-tab="shop">Grocery list</button>
+  <button data-tab="sat">Saturday</button>
+  <button data-tab="pork">Pork</button>
+</nav>
+
+<div class="deco-dot" style="top:120px"></div>
+<div class="deco-dot" style="top:50%"></div>
+<div class="deco-dot" style="bottom:120px"></div>
+
+<!-- ═══ MEAL PLAN VIEW ═══ -->
+<section class="view on" id="v-plan">
+  <div class="week-head">
+    <div class="week-left">
+      <div class="week-lbl">Week</div>
+      <div class="week-num" id="week-num">01</div>
+    </div>
+    <div class="week-right">
+      <span class="week-of" id="week-of">1 / 8</span>
+      <div class="week-nav">
+        <button class="nav-btn" id="prev" aria-label="Previous week" disabled>&#8592;</button>
+        <button class="nav-btn" id="next" aria-label="Next week">&#8594;</button>
+      </div>
+      <button class="new-menu" id="new-menu">New menu &#8594;</button>
+    </div>
+  </div>
+  <div class="days" id="days"></div>
+
+  <div class="dot-rule"></div>
+  <div class="cat-head">
+    <span class="week-lbl">All midweek recipes</span>
+    <span class="week-of" id="mid-count"></span>
+  </div>
+  <div class="days" id="all-mid"></div>
+</section>
+
+<section class="view" id="v-cook">
+  <p class="hint">Type what you have at home. Salt, pepper, oil and water are assumed.</p>
+  <form id="have-form" class="add-row">
+    <input id="have-input" list="known" placeholder="e.g. garlic, shrimp, lemon" autocomplete="off" aria-label="Ingredients you have">
+    <datalist id="known"></datalist>
+    <button type="submit">Add</button>
+  </form>
+  <div class="chips" id="have-chips"></div>
+  <div class="days" id="matches"></div>
+</section>
+
+<section class="view" id="v-shop">
+  <div class="cat-head"><span class="week-lbl">Shopping for the week on the Meal plan tab</span></div>
+  <p class="hint" id="shop-week"></p>
+  <button class="new-menu" id="copy-list">Copy list &#8594;</button>
+  <div id="shop"></div>
+</section>
+
+<!-- ═══ SATURDAY LIST ═══ -->
+<section class="view" id="v-sat">
+  <div class="list-sec" id="sat-list"></div>
+  <div class="sides">
+    <h3>Side dishes</h3>
+    <p>
+      <a href="https://www.bbcgoodfood.com/recipes/ultimate-roast-potatoes" target="_blank" rel="noopener">Ultimate Roast Potatoes</a> (BBC Good Food, 1.5 hrs) &mdash; goes with any roast chicken or ribs.<br>
+      <a href="https://www.thekitchn.com/how-to-make-latkes-at-home-251997" target="_blank" rel="noopener">Classic Latkes</a> (The Kitchn, 1+ hr) &mdash; pairs with the soy sauce chicken, or standalone.
+    </p>
+  </div>
+</section>
+
+<!-- ═══ PORK LIST ═══ -->
+<section class="view" id="v-pork">
+  <p class="pork-note">Five pork bookmarks. Hard to source in Israel &mdash; parked here for travel or adaptation.</p>
+  <div class="list-sec" id="pork-list"></div>
+</section>
+
+<div class="dot-rule"></div>
+<footer class="ftr">Design inspired by <em>sumslab.com</em>. Typography: Instrument Serif &amp; Inter.</footer>
+</div>
+
+
+<script src="data.js"></script>
+<script src="pantry.js"></script>
+<script src="base.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
